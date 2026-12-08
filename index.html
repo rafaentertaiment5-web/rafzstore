@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#070b14" />
+<title>Promo Spesial — Katalog Produk</title>
+
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  :root{
+    --wa:#25d366;
+    --tg:#29a9eb;
+    --text:#eaf1ff;
+    --muted:#93a4c3;
+    --stroke:rgba(255,255,255,.12);
+    --card-bg:rgba(255,255,255,.055);
+  }
+
+  html,body{min-height:100%}
+
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    background:#070b14;
+    color:var(--text);
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:clamp(16px,4vw,32px);
+    overflow-x:hidden;
+    position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ============ BACKGROUND GLOW ============ */
+  .glow{position:fixed;border-radius:50%;pointer-events:none;z-index:0;will-change:transform}
+  .glow.g1{width:52vmax;height:52vmax;top:-22vmax;left:-18vmax;
+    background:radial-gradient(circle,rgba(37,211,102,.30),transparent 65%);
+    animation:floatA 16s ease-in-out infinite}
+  .glow.g2{width:46vmax;height:46vmax;bottom:-20vmax;right:-16vmax;
+    background:radial-gradient(circle,rgba(41,169,235,.28),transparent 65%);
+    animation:floatB 19s ease-in-out infinite}
+  .glow.g3{width:34vmax;height:34vmax;top:42%;left:58%;
+    background:radial-gradient(circle,rgba(150,90,255,.18),transparent 65%);
+    animation:floatA 23s ease-in-out infinite reverse}
+  @keyframes floatA{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(6vmax,4vmax,0)}}
+  @keyframes floatB{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-5vmax,-5vmax,0)}}
+
+  /* ============ KARTU ============ */
+  .card{
+    position:relative;z-index:1;width:100%;max-width:500px;
+    padding:clamp(22px,5vw,30px);
+    border-radius:26px;
+    background:var(--card-bg);
+    border:1px solid var(--stroke);
+    backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    box-shadow:0 24px 60px -20px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08);
+    animation:fadeUp .85s cubic-bezier(.22,1,.36,1) both;
+  }
+  @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+    .card{background:rgba(16,24,40,.92)}
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+  /* ============ PROFILE ============ */
+  .profile{text-align:center;margin-bottom:6px}
+
+  .avatar-wrap{
+    position:relative;width:108px;height:108px;margin:0 auto;
+    display:grid;place-items:center;
+    isolation:isolate;
+  }
+  .avatar-wrap::before{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg,#25d366,#29a9eb,#a855f7,#f0abfc,#25d366);
+    animation:spinRing 8s linear infinite;
+    z-index:-1;
+  }
+  .avatar-wrap::after{
+    content:"";position:absolute;inset:4px;border-radius:50%;
+    background:#0b1120;
+    z-index:0;
+  }
+  @keyframes spinRing{to{transform:rotate(360deg)}}
+
+  .avatar{
+    position:relative;z-index:1;
+    width:88px;height:88px;border-radius:50%;
+    object-fit:cover;
+    display:block;
+    background:#1a2438;
+  }
+
+  .status-dot{
+    position:absolute;bottom:8px;right:8px;
+    width:18px;height:18px;border-radius:50%;
+    background:var(--wa);
+    border:3px solid #0b1120;
+    z-index:2;
+    animation:pulseDot 2s ease-out infinite;
+  }
+  @keyframes pulseDot{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,.7)}
+    70%{box-shadow:0 0 0 10px rgba(37,211,102,0)}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}
+  }
+
+  .profile-name{
+    margin-top:14px;
+    font-size:20px;
+    font-weight:800;
+    letter-spacing:-.3px;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .verified{
+    width:18px;height:18px;color:#29a9eb;
+    flex:0 0 18px;
+  }
+
+  .profile-bio{
+    margin-top:8px;
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--muted);
+    max-width:340px;
+    margin-left:auto;margin-right:auto;
+  }
+
+  /* ============ DIVIDER ============ */
+  .divider{
+    height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);
+    margin:22px 0;
+  }
+
+  /* ============ PRODUK ============ */
+  .section-title{
+    display:flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:800;letter-spacing:1.4px;
+    text-transform:uppercase;color:#7f93b3;
+    margin-bottom:12px;
+  }
+  .section-title .line{
+    flex:1;height:1px;
+    background:linear-gradient(90deg,rgba(255,255,255,.12),transparent);
+  }
+
+  .products{display:flex;flex-direction:column;gap:10px}
+
+  .product{
+    display:flex;align-items:center;gap:12px;
+    padding:10px;
+    border-radius:14px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    text-decoration:none;
+    color:inherit;
+    transition:
+      transform .3s cubic-bezier(.34,1.56,.64,1),
+      background .3s ease,
+      border-color .3s ease,
+      box-shadow .3s ease;
+  }
+  .product:hover{
+    transform:translateY(-2px);
+    background:rgba(255,255,255,.07);
+    border-color:rgba(37,211,102,.32);
+    box-shadow:0 12px 26px -16px rgba(37,211,102,.7);
+  }
+  .product:active{transform:translateY(0) scale(.99)}
+  .product:focus-visible{outline:2px solid #7ff0ad;outline-offset:3px}
+
+  .thumb-wrap{
+    width:64px;height:64px;flex:0 0 64px;
+    border-radius:11px;overflow:hidden;
+    background:#0f172a;
+  }
+  .thumb{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .5s cubic-bezier(.22,1,.36,1);
+  }
+  .product:hover .thumb{transform:scale(1.1)}
+
+  .product .info{flex:1;min-width:0}
+  .product .info h3{
+    font-size:14.5px;font-weight:700;color:#eaf1ff;
+    margin-bottom:2px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .product .info p{
+    font-size:12px;line-height:1.4;color:#93a4c3;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .product .info .price{
+    display:inline-block;margin-top:5px;
+    font-size:13px;font-weight:800;
+    color:#4ef08a;
+    letter-spacing:-.2px;
+  }
+
+  .product .chev{
+    width:16px;height:16px;flex:0 0 16px;
+    color:#4ef08a;opacity:.55;
+    transition:transform .3s ease,opacity .3s ease;
+  }
+  .product:hover .chev{transform:translateX(3px);opacity:1}
+
+  /* ============ TOMBOL SOSIAL ============ */
+  .actions{display:flex;flex-direction:column;gap:12px}
+
+  .btn{
+    position:relative;
+    display:flex;align-items:center;gap:13px;
+    width:100%;
+    padding:13px 16px;
+    border-radius:16px;
+    font-size:15px;font-weight:700;
+    text-decoration:none;color:#fff;
+    overflow:hidden;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:
+      transform .28s cubic-bezier(.34,1.56,.64,1),
+      filter .28s ease,
+      box-shadow .28s ease;
+  }
+  .btn > *{position:relative;z-index:1}
+  .btn .ico{width:26px;height:26px;flex:0 0 26px;transition:transform .38s cubic-bezier(.34,1.56,.64,1)}
+  .btn .txt{display:flex;flex-direction:column;line-height:1.3;text-align:left}
+  .btn .txt .t{font-size:15px;font-weight:800;letter-spacing:.1px}
+  .btn .txt small{font-size:11.5px;font-weight:500;opacity:.82;letter-spacing:.2px;margin-top:1px}
+  .btn .arrow{
+    width:18px;height:18px;flex:0 0 18px;margin-left:auto;opacity:.65;
+    transition:transform .3s ease,opacity .3s ease;
+  }
+  .btn:hover{transform:translateY(-3px);filter:brightness(1.06)}
+  .btn:hover .ico{transform:scale(1.14) rotate(-7deg)}
+  .btn:hover .arrow{transform:translateX(4px);opacity:1}
+  .btn:active{transform:translateY(-1px) scale(.985)}
+
+  .btn::after{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:linear-gradient(110deg,transparent 22%,rgba(255,255,255,.38) 50%,transparent 78%);
+    transform:translateX(-130%);
+    transition:transform .8s cubic-bezier(.4,0,.2,1);
+    pointer-events:none;
+  }
+  .btn:hover::after{transform:translateX(130%)}
+
+  /* WhatsApp Chat (Primary) */
+  .btn.wa{
+    background:linear-gradient(135deg,#2ce06f,#0e9f52);
+    color:#fff;text-shadow:0 1px 2px rgba(0,60,25,.25);
+  }
+  @keyframes glowPulse{
+    0%,100%{box-shadow:0 10px 26px -12px rgba(37,211,102,.85),inset 0 1px 0 rgba(255,255,255,.30)}
+    50%{box-shadow:0 16px 38px -10px rgba(37,211,102,1),inset 0 1px 0 rgba(255,255,255,.34)}
+  }
+
+  /* Saluran WhatsApp */
+  .btn.channel{
+    background:linear-gradient(135deg,rgba(37,211,102,.20),rgba(37,211,102,.07));
+    border:1px solid rgba(37,211,102,.45);
+    color:#c9ffe0;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .btn.channel:hover{
+    background:linear-gradient(135deg,rgba(37,211,102,.30),rgba(37,211,102,.12));
+    box-shadow:0 14px 30px -16px rgba(37,211,102,.95),inset 0 1px 0 rgba(255,255,255,.1);
+  }
+
+  /* Telegram */
+  .btn.tg{
+    background:linear-gradient(135deg,#34b6f2,#1786cf);
+    color:#fff;text-shadow:0 1px 2px rgba(0,45,80,.25);
+    box-shadow:0 10px 26px -12px rgba(41,169,235,.9),inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .btn.tg:hover{box-shadow:0 16px 36px -12px rgba(41,169,235,1),inset 0 1px 0 rgba(255,255,255,.32)}
+
+  /* ============ FOOTER ============ */
+  .note{
+    margin-top:20px;text-align:center;
+    font-size:11.5px;line-height:1.6;color:#7286a6;
+  }
+  .note strong{color:#9fb3d4;font-weight:600}
+
+  /* ============ ENTRANCE STAGGER ============ */
+  .rise{
+    opacity:0;
+    animation:riseIn .7s cubic-bezier(.22,1,.36,1) forwards;
+    animation-delay:var(--d,0s);
+  }
+  
+  /* PERBAIKAN BUG: Menggabungkan animasi rise dan glowPulse khusus untuk WhatsApp */
+  .btn.wa.rise {
+    animation: riseIn .7s cubic-bezier(.22,1,.36,1) forwards, glowPulse 2.8s ease-in-out infinite;
+    animation-delay: var(--d, 0s), 0s;
+  }
+
+  @keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+  .product:nth-child(1){--d:.32s}
+  .product:nth-child(2){--d:.38s}
+  .product:nth-child(3){--d:.44s}
+  .product:nth-child(4){--d:.50s}
+  .product:nth-child(5){--d:.56s}
+
+  /* ============ AKSESIBILITAS ============ */
+  .btn:focus-visible{outline:2px solid #7ff0ad;outline-offset:3px}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation-duration:.001ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+    }
+    .rise, .btn.wa.rise{opacity:1}
+  }
+</style>
+</head>
+
+<body>
+
+  <!-- Efek latar -->
+  <div class="glow g1" aria-hidden="true"></div>
+  <div class="glow g2" aria-hidden="true"></div>
+  <div class="glow g3" aria-hidden="true"></div>
+
+  <main class="card">
+
+    <!-- PROFIL -->
+    <header class="profile rise" style="--d:.05s">
+      <div class="avatar-wrap">
+        <img class="avatar"
+             src="https://files.catbox.moe/5q8uuq.jpg"
+             alt="Foto profil brand" loading="eager" />
+        <span class="status-dot" aria-label="Online"></span>
+      </div>
+      <h2 class="profile-name">
+        RAFZZ STORE
+        <svg class="verified" viewBox="0 0 24 24" fill="currentColor" aria-label="Terverifikasi">
+          <path d="M12 1.5 14.7 4l3.6-.3.9 3.5 3.3 1.5-1.6 3.3 1.6 3.3-3.3 1.5-.9 3.5-3.6-.3L12 22.5 9.3 20l-3.6.3-.9-3.5L1.5 15.3 3.1 12 1.5 8.7l3.3-1.5.9-3.5L9.3 4 12 1.5Zm-1.2 13.9 5.3-5.3-1.4-1.4-3.9 3.9-1.9-1.9-1.4 1.4 3.3 3.3Z"/>
+        </svg>
+      </h2>
+      <p class="profile-bio">
+        Welcome My Website TRX Bisa Chat WA/Tele Di Bawah😘
+      </p>
+    </header>
+
+    <div class="divider rise" style="--d:.2s"></div>
+
+    <!-- PRODUK -->
+    <div class="section-title rise" style="--d:.24s">
+      <span>Produk Pilihan</span>
+      <span class="line"></span>
+    </div>
+
+    <section class="products">
+      <!-- PRODUK 1 -->
+      <a class="product rise" href="https://wa.me/6285889040741?text=">
+        <div class="thumb-wrap"><img class="thumb" src="https://files.catbox.moe/tb2b5e.jpg" alt="Paket Premium" loading="lazy" /></div>
+        <div class="info">
+          <h3>JASTEB</h3><p>Jasteb Fresh & Murni 120 Ressult.</p><span class="price">Rp2000</span>
+        </div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+
+      <!-- PRODUK 2 -->
+      <a class="product rise" href="https://wa.me/6285889040741?text=">
+        <div class="thumb-wrap"><img class="thumb" src="https://files.catbox.moe/tb2b5e.jpg" alt="Paket Basic" loading="lazy" /></div>
+        <div class="info">
+          <h3>Nokos Indo</h3><p>All Nokos Fresh Dapet Meta one?Hoki.</p><span class="price">Rp 5000</span>
+        </div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+
+      <!-- PRODUK 3 -->
+      <a class="product rise" href="https://wa.me/6285889040741" target="_blank" rel="noopener noreferrer">
+        <div class="thumb-wrap"><img class="thumb" src="https://files.catbox.moe/tb2b5e.jpg" alt="Paket Bundle" loading="lazy" /></div>
+        <div class="info">
+          <h3>MURID NOKOS</h3><p>Mendapatkan Website Buy Nokos Murah & Diajarin Sampai Bisa.</p><span class="price">Rp 5000</span>
+        </div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+
+      <!-- PRODUK 4 -->
+      <a class="product rise" href="https://wa.me/628588904074" target="_blank" rel="noopener noreferrer">
+        <div class="thumb-wrap"><img class="thumb" src="https://files.catbox.moe/tb2b5e.jpg" alt="Paket Spesial" loading="lazy" /></div>
+        <div class="info">
+          <h3>Murid Suntik</h3><p>Diajarin Suntik Sosmed Full Sampai Bisa.</p><span class="price">Rp 5000</span>
+        </div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+
+      <!-- PRODUK 5 -->
+      <a class="product rise" href="https://wa.me/6285889040741" target="_blank" rel="noopener noreferrer">
+        <div class="thumb-wrap"><img class="thumb" src="https://files.catbox.moe/tb2b5e.jpg" alt="Paket Trial" loading="lazy" /></div>
+        <div class="info">
+          <h3>UNCHEK FREE</h3><p>Syarat Masuk Grup Yang Tersedia Di Saluran.</p><span class="price">Gratis</span>
+        </div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    </section>
+
+    <div class="divider rise" style="--d:.62s"></div>
+
+    <!-- TOMBOL SOSIAL -->
+    <div class="section-title rise" style="--d:.64s">
+      <span>Hubungi Kami</span>
+      <span class="line"></span>
+    </div>
+
+    <div class="actions">
+
+      <!-- CHAT WHATSAPP -->
+      <!-- PERBAIKAN: memastikan class wa dan rise ada di sini -->
+      <a class="btn wa rise" style="--d:.68s"
+         href="https://wa.me/6285889040741?text="
+         target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+        </svg>
+        <span class="txt">
+          <span class="t">Chat WhatsApp</span>
+          <small>Admin siap balas pesanmu</small>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 6l6 6-6 6"/>
+        </svg>
+      </a>
+
+      <!-- SALURAN WHATSAPP -->
+      <a class="btn channel rise" style="--d:.74s"
+         href="https://whatsapp.com/channel/0029Vb996bLKrWQx4dA3NZ2g"
+         target="_blank" rel="noopener noreferrer" aria-label="Ikuti Saluran WhatsApp">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M3 10.2v3.6a1 1 0 0 0 1 1h2.1l3.6 3.3a1 1 0 0 0 1.7-.75V6.65a1 1 0 0 0-1.7-.75L6.1 9.2H4a1 1 0 0 0-1 1Z"/>
+          <path d="M15.6 8.3a1 1 0 0 1 1.4-.2 6 6 0 0 1 0 8 1 1 0 0 1-1.3-1.6 4 4 0 0 0 0-4.9 1 1 0 0 1-.1-1.3Z"/>
+          <path d="M18.6 5.1a1 1 0 0 1 1.4-.1 10 10 0 0 1 0 14 1 1 0 1 1-1.3-1.6 8 8 0 0 0 0-10.9 1 1 0 0 1-.1-1.4Z"/>
+        </svg>
+        <span class="txt">
+          <span class="t">Saluran WhatsApp</span>
+          <small>Update promo &amp; info terbaru</small>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 6l6 6-6 6"/>
+        </svg>
+      </a>
+
+      <!-- TELEGRAM -->
+      <a class="btn tg rise" style="--d:.80s"
+         href="https://t.me/Rafznnchlnt"
+         target="_blank" rel="noopener noreferrer" aria-label="Buka Telegram">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span class="txt">
+          <span class="t">Telegram</span>
+          <small>Join grup &amp; dapatkan bonus</small>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 6l6 6-6 6"/>
+        </svg>
+      </a>
+
+    </div>
+
+    <p class="note rise" style="--d:.86s">
+      Butuh bantuan? Klik salah satu tombol di atas.<br>
+      <strong>Balasan cepat &amp; tanpa biaya.</strong>
+    </p>
+
+  </main>
+
+</body>
+</html>
